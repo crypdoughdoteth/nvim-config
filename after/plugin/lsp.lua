@@ -38,6 +38,10 @@ vim.api.nvim_create_autocmd('LspAttach', {
     }
 )
 
+vim.lsp.config('*', {
+    capabilities = require('cmp_nvim_lsp').default_capabilities(),
+})
+
 vim.lsp.config['hls'] = {
     cmd = { "haskell-language-server-wrapper", "--lsp" },
     filetypes = { "haskell", "lhaskell", "cabal" },
@@ -112,17 +116,6 @@ autocmd("BufWritePre", {
     end
 })
 
--- local rust_tools = require('rust-tools')
---
--- rust_tools.setup({
---     server = {
---         on_attach = function(_, bufnr)
---             vim.keymap.set('n', '<leader>ca', rust_tools.hover_actions.hover_actions, { buffer = bufnr })
---             vim.keymap.set("n", "<Leader>a", rust_tools.code_action_group.code_action_group, { buffer = bufnr })
---         end,
---     }
--- })
---
 local sign = function(opts)
     vim.fn.sign_define(opts.name, {
         texthl = opts.name,
@@ -169,5 +162,7 @@ vim.keymap.set("n", "<leader>5", ":lua SpellToggle()<cr>")
 vim.keymap.set("n", "<leader>z", "[s1z=``")
 
 require("mason-lspconfig").setup {
-    automatic_enable = true,
+    automatic_enable = {
+        exclude = { "rust_analyzer" },
+    },
 }

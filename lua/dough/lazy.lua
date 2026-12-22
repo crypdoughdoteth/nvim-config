@@ -25,7 +25,6 @@ local plugins = {
         -- or                            , branch = '0.1.x',
         dependencies = { { 'nvim-lua/plenary.nvim' } }
     },
-
     {
         'rose-pine/neovim',
         event = 'ColorScheme',
@@ -48,7 +47,6 @@ local plugins = {
         end
     },
     { 'nvim-treesitter/nvim-treesitter', build = ':TSUpdate' },
-    'theprimeagen/harpoon',
     'puremourning/vimspector',
     'mbbill/undotree',
     'tpope/vim-fugitive',
@@ -63,7 +61,6 @@ local plugins = {
         'mason-org/mason.nvim',
         'neovim/nvim-lspconfig',
       },
-      opts = {},
     },
     {
       'WhoIsSethDaniel/mason-tool-installer.nvim',
